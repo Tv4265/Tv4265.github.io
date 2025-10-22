@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>บทเรียนเขียนเว็บสำหรับผู้เริ่มต้น</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">💻</span>
+                <h1>เรียนเขียนเว็บ</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn" data-section="intro">บทนำ</button>
+                <button class="nav-btn" data-section="start">เริ่มต้น</button>
+                <button class="nav-btn" data-section="database">ฐานข้อมูล</button>
+                <button class="nav-btn" data-section="tools">เครื่องมือ</button>
+                <button class="nav-btn" data-section="quiz">ทดสอบ</button>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Section: Introduction -->
+        <section id="intro" class="content-section active">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🎓 ยินดีต้อนรับสู่บทเรียนเขียนเว็บ</h2>
+                    <p class="subtitle">เรียนรู้พื้นฐานการสร้างเว็บไซต์จากศูนย์</p>
+                </div>
+
+                <div class="intro-cards">
+                    <div class="card gradient-blue">
+                        <div class="card-icon">📚</div>
+                        <h3>เรียนรู้พื้นฐาน</h3>
+                        <p>เข้าใจ HTML, CSS, และ JavaScript ได้อย่างลึกซึ้ง</p>
+                    </div>
+                    <div class="card gradient-purple">
+                        <div class="card-icon">🛠️</div>
+                        <h3>เลือกเครื่องมือ</h3>
+                        <p>รู้จักเครื่องมือที่เหมาะสมสำหรับการพัฒนาเว็บ</p>
+                    </div>
+                    <div class="card gradient-pink">
+                        <div class="card-icon">💾</div>
+                        <h3>ติดตั้งฐานข้อมูล</h3>
+                        <p>เรียนรู้วิธีการติดตั้งและใช้ฐานข้อมูล</p>
+                    </div>
+                    <div class="card gradient-green">
+                        <div class="card-icon">🚀</div>
+                        <h3>สร้างโปรเจกต์</h3>
+                        <p>สร้างเว็บไซต์แรกของคุณด้วยความมั่นใจ</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 ทำไมต้องเรียนเขียนเว็บ?</h3>
+                    <p>ในยุคดิจิทัลปัจจุบัน ทักษะการเขียนเว็บเป็นทักษะที่มีค่าสูง ไม่ว่าคุณจะต้องการสร้างธุรกิจออนไลน์ หรือทำงานในสายอาชีพด้านเทคโนโลยี การเรียนรู้พื้นฐานการเขียนเว็บจะช่วยให้คุณมีความเข้าใจในการทำงานของเว็บไซต์ และสามารถสร้างสิ่งที่มีประโยชน์ได้</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="scrollToSection('start')">เริ่มเรียนเลย →</button>
+            </div>
+        </section>
+
+        <!-- Section: Getting Started -->
+        <section id="start" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🚀 เริ่มต้นเขียนเว็บ</h2>
+                    <p class="subtitle">ขั้นตอนแรกที่คุณต้องรู้</p>
+                </div>
+
+                <div class="steps-container">
+                    <!-- Step 1: HTML -->
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>HTML - โครงสร้างของเว็บ</h3>
+                        <p class="step-description">HTML (HyperText Markup Language) คือภาษาที่ใช้สร้างโครงสร้างพื้นฐานของเว็บเพจ เหมือนกับการสร้างโครงสร้างของบ้าน</p>
+                        
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>HTML Example</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 คัดลอก</button>
+                            </div>
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;หน้าแรกของฉัน&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;สวัสดี! 👋&lt;/h1&gt;
+    &lt;p&gt;นี่คือเว็บไซต์แรกของฉัน&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+
+                        <div class="key-points">
+                            <h4>📌 ประเด็นสำคัญ:</h4>
+                            <ul>
+                                <li><strong>&lt;html&gt;</strong> - องค์ประกอบรูท (root element)</li>
+                                <li><strong>&lt;head&gt;</strong> - ข้อมูลเมตาและชื่อหน้า</li>
+                                <li><strong>&lt;body&gt;</strong> - เนื้อหาที่แสดงบนหน้าจอ</li>
+                                <li><strong>&lt;h1&gt; ถึง &lt;h6&gt;</strong> - หัวเรื่อง</li>
+                                <li><strong>&lt;p&gt;</strong> - ย่อหน้า</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: CSS -->
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>CSS - ออกแบบและสไตล์</h3>
+                        <p class="step-description">CSS (Cascading Style Sheets) ใช้สำหรับการออกแบบและจัดรูปแบบของเว็บเพจ ทำให้เว็บดูสวยงามและน่าสนใจ</p>
+                        
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>CSS Example</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 คัดลอก</button>
+                            </div>
+                            <pre><code>/* ตั้งค่าสีพื้นหลัง */
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+/* ตั้งค่าหัวเรื่อง */
+h1 {
+    color: #2563eb;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/* ตั้งค่าย่อหน้า */
+p {
+    color: #333;
+    line-height: 1.6;
+}</code></pre>
+                        </div>
+
+                        <div class="key-points">
+                            <h4>📌 ประเด็นสำคัญ:</h4>
+                            <ul>
+                                <li><strong>Selectors</strong> - เลือกองค์ประกอบที่ต้องการจัดรูปแบบ</li>
+                                <li><strong>Properties</strong> - คุณสมบัติที่ต้องการเปลี่ยน</li>
+                                <li><strong>Values</strong> - ค่าของคุณสมบัติ</li>
+                                <li><strong>Color</strong> - สีของข้อความและพื้นหลัง</li>
+                                <li><strong>Font</strong> - ฟอนต์และขนาดตัวอักษร</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: JavaScript -->
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>JavaScript - ทำให้เว็บมีชีวิต</h3>
+                        <p class="step-description">JavaScript ใช้สำหรับการเพิ่มความสามารถแบบ interactive และทำให้เว็บตอบสนองต่อการกระทำของผู้ใช้</p>
+                        
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>JavaScript Example</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 คัดลอก</button>
+                            </div>
+                            <pre><code>// ฟังก์ชันเมื่อคลิกปุ่ม
+function greetUser() {
+    const name = prompt('ชื่อของคุณคืออะไร?');
+    if (name) {
+        alert('สวัสดี ' + name + '! 👋');
+    }
+}
+
+// เพิ่ม event listener
+document.getElementById('greetBtn')
+    .addEventListener('click', greetUser);</code></pre>
+                        </div>
+
+                        <div class="key-points">
+                            <h4>📌 ประเด็นสำคัญ:</h4>
+                            <ul>
+                                <li><strong>Variables</strong> - ตัวแปรเก็บข้อมูล</li>
+                                <li><strong>Functions</strong> - ฟังก์ชันสำหรับทำงานต่างๆ</li>
+                                <li><strong>Events</strong> - การตอบสนองต่อการกระทำของผู้ใช้</li>
+                                <li><strong>DOM</strong> - เข้าถึงและแก้ไของค์ประกอบของหน้า</li>
+                                <li><strong>Conditionals</strong> - การตัดสินใจในโปรแกรม</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box highlight">
+                    <h3>💭 ความสัมพันธ์ระหว่าง HTML, CSS, และ JavaScript</h3>
+                    <p><strong>HTML</strong> คือโครงสร้าง (skeleton), <strong>CSS</strong> คือการออกแบบ (skin and clothes), และ <strong>JavaScript</strong> คือการทำให้มีชีวิต (brain and actions)</p>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="scrollToSection('intro')">← ย้อนกลับ</button>
+                    <button class="btn btn-primary" onclick="scrollToSection('database')">ถัดไป →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Database -->
+        <section id="database" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>💾 ฐานข้อมูล - ที่เก็บข้อมูล</h2>
+                    <p class="subtitle">เลือกฐานข้อมูลที่เหมาะสมกับโปรเจกต์ของคุณ</p>
+                </div>
+
+                <div class="database-comparison">
+                    <div class="db-card">
+                        <div class="db-icon">📊</div>
+                        <h3>SQL Database</h3>
+                        <p class="db-type">Relational Database</p>
+                        <div class="db-content">
+                            <h4>ตัวอย่าง:</h4>
+                            <ul>
+                                <li>MySQL</li>
+                                <li>PostgreSQL</li>
+                                <li>SQL Server</li>
+                            </ul>
+                            <h4>ข้อดี:</h4>
+                            <ul>
+                                <li>✅ โครงสร้างชัดเจน</li>
+                                <li>✅ ความสัมพันธ์ระหว่างข้อมูล</li>
+                                <li>✅ ความปลอดภัยสูง</li>
+                            </ul>
+                            <h4>เหมาะสำหรับ:</h4>
+                            <p>เว็บไซต์ที่มีข้อมูลมีโครงสร้างชัดเจน เช่น ร้านค้าออนไลน์, ระบบจัดการเนื้อหา</p>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-icon">🗂️</div>
+                        <h3>NoSQL Database</h3>
+                        <p class="db-type">Non-Relational Database</p>
+                        <div class="db-content">
+                            <h4>ตัวอย่าง:</h4>
+                            <ul>
+                                <li>MongoDB</li>
+                                <li>Firebase</li>
+                                <li>Cassandra</li>
+                            </ul>
+                            <h4>ข้อดี:</h4>
+                            <ul>
+                                <li>✅ ยืดหยุ่นในโครงสร้าง</li>
+                                <li>✅ ขยายได้ง่าย</li>
+                                <li>✅ ประมวลผลข้อมูลขนาดใหญ่ได้ดี</li>
+                            </ul>
+                            <h4>เหมาะสำหรับ:</h4>
+                            <p>แอปพลิเคชันที่ต้องการความยืดหยุ่น เช่น สื่อสังคม, แอปพลิเคชันเรียลไทม์</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="installation-guide">
+                    <h3>🔧 วิธีติดตั้งฐานข้อมูล</h3>
+                    
+                    <div class="install-step">
+                        <h4>📥 ติดตั้ง MySQL (สำหรับผู้เริ่มต้น)</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Windows / Mac / Linux</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 คัดลอก</button>
+                            </div>
+                            <pre><code># 1. ดาวน์โหลดจาก https://www.mysql.com/downloads/
+# 2. รันตัวติดตั้ง
+# 3. ตั้งค่า username และ password
+# 4. เริ่มต้นใช้งาน MySQL
+
+# ทดสอบการติดตั้ง
+mysql -u root -p</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <h4>📥 ติดตั้ง MongoDB (สำหรับผู้ชื่นชอบ NoSQL)</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Command Line</span>
+                                <button class="copy-btn" onclick="copyCode(this)">📋 คัดลอก</button>
+                            </div>
+                            <pre><code># Windows (ใช้ Chocolatey)
+choco install mongodb
+
+# Mac (ใช้ Homebrew)
+brew tap mongodb/brew
+brew install mongodb-community
+
+# Linux (Ubuntu)
+sudo apt-get install mongodb</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 คำแนะนำ</h3>
+                    <p>สำหรับผู้เริ่มต้น ลองเริ่มด้วย <strong>MySQL</strong> เพราะมันเข้าใจง่าย และมีเอกสารการใช้งานมากมาย หลังจากที่คุณเข้าใจพื้นฐานแล้ว คุณสามารถลองใช้ NoSQL Database เช่น MongoDB</p>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="scrollToSection('start')">← ย้อนกลับ</button>
+                    <button class="btn btn-primary" onclick="scrollToSection('tools')">ถัดไป →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Tools -->
+        <section id="tools" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🛠️ เครื่องมือที่จำเป็น</h2>
+                    <p class="subtitle">เลือกเครื่องมือที่เหมาะสมสำหรับการพัฒนาเว็บ</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">📝</div>
+                        <h3>Text Editor / IDE</h3>
+                        <div class="tool-options">
+                            <div class="option">
+                                <strong>Visual Studio Code</strong>
+                                <p>ฟรี, ทรงพลัง, มี Extension มากมาย</p>
+                                <span class="badge recommended">⭐ แนะนำ</span>
+                            </div>
+                            <div class="option">
+                                <strong>Sublime Text</strong>
+                                <p>เบา, รวดเร็ว, ใช้งานง่าย</p>
+                            </div>
+                            <div class="option">
+                                <strong>WebStorm</strong>
+                                <p>ทรงพลัง, แต่มีค่าใช้จ่าย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🌐</div>
+                        <h3>Web Browser</h3>
+                        <div class="tool-options">
+                            <div class="option">
+                                <strong>Google Chrome</strong>
+                                <p>DevTools ที่ทรงพลัง</p>
+                                <span class="badge recommended">⭐ แนะนำ</span>
+                            </div>
+                            <div class="option">
+                                <strong>Mozilla Firefox</strong>
+                                <p>DevTools ที่ดี, เน้นความเป็นส่วนตัว</p>
+                            </div>
+                            <div class="option">
+                                <strong>Microsoft Edge</strong>
+                                <p>ใช้ Chromium, DevTools ดี</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📦</div>
+                        <h3>Version Control</h3>
+                        <div class="tool-options">
+                            <div class="option">
+                                <strong>Git</strong>
+                                <p>ระบบควบคุมเวอร์ชัน</p>
+                                <span class="badge recommended">⭐ แนะนำ</span>
+                            </div>
+                            <div class="option">
+                                <strong>GitHub</strong>
+                                <p>ที่เก็บโค้ด, ทำงานร่วมกัน</p>
+                            </div>
+                            <div class="option">
+                                <strong>GitLab</strong>
+                                <p>ทางเลือกของ GitHub</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📚</div>
+                        <h3>Framework & Library</h3>
+                        <div class="tool-options">
+                            <div class="option">
+                                <strong>Bootstrap</strong>
+                                <p>CSS Framework สำหรับ Responsive Design</p>
+                                <span class="badge recommended">⭐ แนะนำ</span>
+                            </div>
+                            <div class="option">
+                                <strong>React</strong>
+                                <p>JavaScript Library สำหรับ UI</p>
+                            </div>
+                            <div class="option">
+                                <strong>Vue.js</strong>
+                                <p>Framework ที่ง่ายต่อการเรียนรู้</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">⚙️</div>
+                        <h3>Package Manager</h3>
+                        <div class="tool-options">
+                            <div class="option">
+                                <strong>npm</strong>
+                                <p>Node Package Manager</p>
+                                <span class="badge recommended">⭐ แนะนำ</span>
+                            </div>
+                            <div class="option">
+                                <strong>Yarn</strong>
+                                <p>ทางเลือกของ npm</p>
+                            </div>
+                            <div class="option">
+                                <strong>pnpm</strong>
+                                <p>Package Manager ที่เร็ว</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🗄️</div>
+                        <h3>Database Tools</h3>
+                        <div class="tool-options">
+                            <div class="option">
+                                <strong>phpMyAdmin</strong>
+                                <p>จัดการ MySQL ผ่าน Web</p>
+                                <span class="badge recommended">⭐ แนะนำ</span>
+                            </div>
+                            <div class="option">
+                                <strong>MongoDB Compass</strong>
+                                <p>จัดการ MongoDB ด้วย GUI</p>
+                            </div>
+                            <div class="option">
+                                <strong>DBeaver</strong>
+                                <p>เครื่องมือจัดการฐานข้อมูลทั่วไป</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommended-setup">
+                    <h3>✨ ชุดเครื่องมือแนะนำสำหรับผู้เริ่มต้น</h3>
+                    <div class="setup-list">
+                        <div class="setup-item">
+                            <span class="setup-number">1</span>
+                            <div class="setup-info">
+                                <strong>Visual Studio Code</strong>
+                                <p>Text Editor ที่ดีที่สุด</p>
+                            </div>
+                        </div>
+                        <div class="setup-item">
+                            <span class="setup-number">2</span>
+                            <div class="setup-info">
+                                <strong>Google Chrome</strong>
+                                <p>สำหรับทดสอบและ Debugging</p>
+                            </div>
+                        </div>
+                        <div class="setup-item">
+                            <span class="setup-number">3</span>
+                            <div class="setup-info">
+                                <strong>Git + GitHub</strong>
+                                <p>สำหรับการจัดการเวอร์ชัน</p>
+                            </div>
+                        </div>
+                        <div class="setup-item">
+                            <span class="setup-number">4</span>
+                            <div class="setup-info">
+                                <strong>Node.js + npm</strong>
+                                <p>สำหรับการจัดการ Package</p>
+                            </div>
+                        </div>
+                        <div class="setup-item">
+                            <span class="setup-number">5</span>
+                            <div class="setup-info">
+                                <strong>MySQL + phpMyAdmin</strong>
+                                <p>สำหรับจัดการฐานข้อมูล</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="scrollToSection('database')">← ย้อนกลับ</button>
+                    <button class="btn btn-primary" onclick="scrollToSection('quiz')">ทดสอบความรู้ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Quiz -->
+        <section id="quiz" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>📝 ทดสอบความรู้ของคุณ</h2>
+                    <p class="subtitle">ตรวจสอบว่าคุณเข้าใจบทเรียนหรือไม่</p>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="quizContent"></div>
+                    <div id="quizResult" class="quiz-result" style="display: none;">
+                        <h3>📊 ผลการทดสอบ</h3>
+                        <div class="result-score">
+                            <span id="scoreText"></span>
+                        </div>
+                        <div id="resultMessage"></div>
+                        <button class="btn btn-primary" onclick="retakeQuiz()">ทำแบบทดสอบอีกครั้ง</button>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="scrollToSection('tools')">← ย้อนกลับ</button>
+                    <button class="btn btn-primary" onclick="scrollToSection('intro')">กลับหน้าแรก</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 บทเรียนเขียนเว็บ - สำหรับผู้เริ่มต้น 💻</p>
+            <p>สร้างด้วย ❤️ เพื่อให้ทุกคนสามารถเรียนรู้การเขียนเว็บได้</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
